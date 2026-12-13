@@ -53,6 +53,24 @@ class CircuitBreaker:
             return True
         return False
 
+    def snapshot(self, agent_id: str, now: float | None = None) -> dict:
+        """Return current circuit state for observability."""
+        current = time.monotonic() if now is None else now
+        state = self._states.get(agent_id)
+        if state is None:
+            return {"state": "CLOSED", "consecutive_failures": 0, "cooldown_remaining_s": 0.0}
+        if state.opened_until > current:
+            return {
+                "state": "OPEN",
+                "consecutive_failures": state.consecutive_failures,
+                "cooldown_remaining_s": round(state.opened_until - current, 2),
+            }
+        return {
+            "state": "CLOSED",
+            "consecutive_failures": state.consecutive_failures,
+            "cooldown_remaining_s": 0.0,
+        }
+
 
 @dataclass(frozen=True)
 class DeliveryOutcome:

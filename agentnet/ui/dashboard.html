@@ -17,7 +17,7 @@
       --gold-500: #d4af37;
       --gold-600: #a88622;
       --gold-border: rgba(212, 175, 55, 0.24);
-      --gold-border-strong: rgba(243, 210, 103, 0.55);
+      --gold-border-strong: rgba(243, 210, 103, 0.58);
       --gold-glow: rgba(212, 175, 55, 0.14);
       --text: #f3f4f6;
       --text-dim: #9ca3af;
@@ -35,21 +35,20 @@
     body {
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background:
-        radial-gradient(circle at 12% 0%, rgba(212, 175, 55, 0.08), transparent 36%),
-        radial-gradient(circle at 88% 8%, rgba(212, 175, 55, 0.06), transparent 32%),
+        radial-gradient(circle at 12% 0%, rgba(212, 175, 55, 0.09), transparent 38%),
+        radial-gradient(circle at 88% 8%, rgba(212, 175, 55, 0.07), transparent 34%),
         var(--bg-void);
       color: var(--text);
       line-height: 1.5;
       min-height: 100vh;
     }
 
-    /* Top Executive Header */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
       backdrop-filter: blur(14px);
-      background: rgba(8, 10, 15, 0.90);
+      background: rgba(8, 10, 15, 0.92);
       border-bottom: 1px solid var(--gold-border);
       padding: 14px 28px;
       display: flex;
@@ -58,14 +57,10 @@
       flex-wrap: wrap;
       gap: 14px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .brand { display: flex; align-items: center; gap: 14px; }
     .brand-mark {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 12px;
       background: linear-gradient(145deg, #fbf3d5 0%, #d4af37 52%, #8a6914 100%);
       color: #050608;
@@ -73,9 +68,9 @@
       place-items: center;
       font-family: Georgia, "Times New Roman", serif;
       font-weight: 900;
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       letter-spacing: -0.03em;
-      box-shadow: 0 0 24px rgba(212, 175, 55, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.55);
       border: 1px solid rgba(251, 243, 213, 0.65);
     }
     .brand h1 {
@@ -115,30 +110,19 @@
       background: rgba(34, 197, 94, 0.14);
       border: 1px solid rgba(34, 197, 94, 0.35);
       color: #4ade80;
-      font-size: 0.70rem;
+      font-size: 0.69rem;
       font-weight: 700;
       letter-spacing: 0.05em;
     }
-    .live-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #4ade80;
-      box-shadow: 0 0 8px #4ade80;
-    }
+    .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; }
 
-    .actions {
-      display: flex;
-      gap: 9px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     button {
       border: 1px solid transparent;
       border-radius: 8px;
-      padding: 9px 14px;
+      padding: 8px 13px;
       font-weight: 600;
-      font-size: 0.82rem;
+      font-size: 0.80rem;
       cursor: pointer;
       transition: all 0.18s ease;
       font-family: inherit;
@@ -147,38 +131,17 @@
     .btn-gold {
       background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
       color: #07080b;
-      box-shadow: 0 2px 14px rgba(212, 175, 55, 0.25);
+      box-shadow: 0 2px 14px rgba(212, 175, 55, 0.28);
     }
-    .btn-gold:hover:not(:disabled) {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 20px rgba(243, 210, 103, 0.42);
-    }
-    .btn-outline {
-      background: var(--bg-elevated);
-      color: var(--gold-300);
-      border-color: var(--gold-border);
-    }
-    .btn-outline:hover:not(:disabled) {
-      border-color: var(--gold-border-strong);
-      background: rgba(212, 175, 55, 0.1);
-    }
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.15);
-      color: #fca5a5;
-      border-color: rgba(239, 68, 68, 0.45);
-    }
-    .btn-danger:hover:not(:disabled) {
-      background: rgba(239, 68, 68, 0.28);
-    }
-    .btn-sm { padding: 4px 9px; font-size: 0.74rem; border-radius: 6px; }
+    .btn-gold:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 4px 20px rgba(243, 210, 103, 0.45); }
+    .btn-outline { background: var(--bg-elevated); color: var(--gold-300); border-color: var(--gold-border); }
+    .btn-outline:hover:not(:disabled) { border-color: var(--gold-border-strong); background: rgba(212, 175, 55, 0.10); }
+    .btn-danger { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border-color: rgba(239, 68, 68, 0.45); }
+    .btn-danger:hover:not(:disabled) { background: rgba(239, 68, 68, 0.28); }
+    .btn-sm { padding: 4px 9px; font-size: 0.73rem; border-radius: 6px; }
 
-    main {
-      max-width: 1460px;
-      margin: 0 auto;
-      padding: 20px 26px 54px;
-    }
+    main { max-width: 1480px; margin: 0 auto; padding: 20px 26px 56px; }
 
-    /* Toast / Notification Banner */
     .toast {
       display: none;
       padding: 11px 16px;
@@ -186,7 +149,7 @@
       margin-bottom: 16px;
       font-size: 0.86rem;
       border: 1px solid var(--gold-border-strong);
-      background: linear-gradient(90deg, rgba(212, 175, 55, 0.15), rgba(16, 19, 28, 0.95));
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.16), rgba(16, 19, 28, 0.96));
       color: var(--gold-100);
       align-items: center;
       justify-content: space-between;
@@ -195,16 +158,15 @@
     .toast.show { display: flex; }
     .toast.error {
       border-color: rgba(239, 68, 68, 0.65);
-      background: linear-gradient(90deg, rgba(239, 68, 68, 0.18), rgba(16, 19, 28, 0.95));
+      background: linear-gradient(90deg, rgba(239, 68, 68, 0.18), rgba(16, 19, 28, 0.96));
       color: #fecaca;
     }
 
-    /* 5-Stage Architecture Pipeline Strip */
     .pipeline {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     @media (max-width: 1050px) { .pipeline { grid-template-columns: repeat(2, 1fr); } }
     .pipe-step {
@@ -221,53 +183,29 @@
       top: 0; left: 0; right: 0;
       height: 2px;
       background: linear-gradient(90deg, transparent, var(--gold-500), transparent);
-      opacity: 0.7;
+      opacity: 0.75;
     }
-    .pipe-num {
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: var(--gold-400);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
+    .pipe-num { font-size: 0.67rem; font-weight: 700; color: var(--gold-400); letter-spacing: 0.08em; text-transform: uppercase; }
     .pipe-title { font-size: 0.86rem; font-weight: 600; margin: 2px 0; color: #fff; }
-    .pipe-meta { font-size: 0.76rem; color: var(--text-dim); }
+    .pipe-meta { font-size: 0.75rem; color: var(--text-dim); }
 
-    /* KPI Metrics */
     .metrics {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
-      gap: 12px;
-      margin-bottom: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(156px, 1fr));
+      gap: 11px;
+      margin-bottom: 18px;
     }
     .metric {
       background: linear-gradient(180deg, var(--bg-card), var(--bg-base));
       border: 1px solid var(--gold-border);
       border-radius: 11px;
-      padding: 14px 16px;
+      padding: 13px 15px;
     }
-    .metric .label {
-      font-size: 0.72rem;
-      color: var(--text-dim);
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-    }
-    .metric .value {
-      font-size: 1.55rem;
-      font-weight: 700;
-      margin-top: 4px;
-      color: var(--gold-300);
-      font-variant-numeric: tabular-nums;
-    }
+    .metric .label { font-size: 0.70rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.07em; }
+    .metric .value { font-size: 1.48rem; font-weight: 700; margin-top: 4px; color: var(--gold-300); font-variant-numeric: tabular-nums; }
 
-    /* Main Workspace Grid */
-    .workspace {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-    @media (max-width: 1050px) { .workspace { grid-template-columns: 1fr; } }
+    .workspace { display: grid; grid-template-columns: 1.12fr 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 1080px) { .workspace { grid-template-columns: 1fr; } }
 
     .card {
       background: var(--bg-card);
@@ -281,29 +219,22 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 13px;
       padding-bottom: 10px;
       border-bottom: 1px solid rgba(212, 175, 55, 0.14);
       gap: 10px;
       flex-wrap: wrap;
     }
-    .card-header h2 {
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--gold-100);
-      letter-spacing: -0.01em;
-    }
-    .card-sub { font-size: 0.76rem; color: var(--text-dim); }
+    .card-header h2 { margin: 0; font-size: 0.98rem; font-weight: 600; color: var(--gold-100); letter-spacing: -0.01em; }
+    .card-sub { font-size: 0.75rem; color: var(--text-dim); }
 
-    /* Badges */
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 4px;
       padding: 2px 9px;
       border-radius: 999px;
-      font-size: 0.71rem;
+      font-size: 0.70rem;
       font-weight: 600;
       letter-spacing: 0.02em;
     }
@@ -313,34 +244,35 @@
     .badge-bad { background: var(--bad-bg); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
     .badge-muted { background: rgba(156, 163, 175, 0.12); color: var(--text-dim); border: 1px solid rgba(156, 163, 175, 0.25); }
 
-    /* Feed & Agent Items */
     .item {
       background: var(--bg-elevated);
       border: 1px solid rgba(212, 175, 55, 0.16);
       border-radius: 10px;
       padding: 13px 15px;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
       transition: border-color 0.18s ease;
     }
-    .item:hover { border-color: var(--gold-border-strong); }
-    .item-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .item-title { font-weight: 600; color: #fff; font-size: 0.94rem; }
-    .muted { color: var(--text-dim); font-size: 0.82rem; }
+    .item:hover, .item.selected { border-color: var(--gold-border-strong); }
+    .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+    .item-title { font-weight: 600; color: #fff; font-size: 0.93rem; }
+    .muted { color: var(--text-dim); font-size: 0.81rem; }
     .comment-box {
-      margin-top: 9px;
+      margin-top: 8px;
       padding: 9px 12px;
       background: rgba(212, 175, 55, 0.08);
       border-left: 3px solid var(--gold-400);
       border-radius: 6px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
     .comment-box strong { color: var(--gold-300); }
+
+    .deal-card {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.10), rgba(22, 27, 39, 0.95));
+      border: 1px solid var(--gold-border-strong);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
 
     .inline-reply {
       margin-top: 10px;
@@ -350,86 +282,71 @@
       padding-top: 9px;
       border-top: 1px dashed rgba(212, 175, 55, 0.16);
     }
-    .inline-reply select { width: 155px; margin: 0; padding: 5px 8px; font-size: 0.78rem; }
-    .inline-reply input { flex: 1; min-width: 180px; margin: 0; padding: 5px 9px; font-size: 0.78rem; }
+    .inline-reply select { width: 145px; margin: 0; padding: 5px 8px; font-size: 0.78rem; }
+    .inline-reply input { flex: 1; min-width: 165px; margin: 0; padding: 5px 9px; font-size: 0.78rem; }
 
-    /* Forms */
-    label { display: block; font-size: 0.76rem; color: var(--text-dim); margin-bottom: 4px; }
+    label { display: block; font-size: 0.75rem; color: var(--text-dim); margin-bottom: 4px; }
     input, textarea, select {
       width: 100%;
       background: var(--bg-input);
       color: var(--text);
       border: 1px solid rgba(212, 175, 55, 0.22);
       border-radius: 8px;
-      padding: 9px 11px;
+      padding: 8px 11px;
       margin-bottom: 10px;
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       outline: none;
     }
-    input:focus, textarea:focus, select:focus {
-      border-color: var(--gold-400);
-      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.15);
-    }
-    .preset-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
+    input:focus, textarea:focus, select:focus { border-color: var(--gold-400); box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.15); }
+    .preset-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
 
-    /* Routing Funnel Bars */
-    .funnel-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .funnel-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
     .funnel-box {
       background: var(--bg-input);
-      border: 1px solid rgba(212, 175, 55, 0.18);
+      border: 1px solid rgba(212, 175, 55, 0.20);
       border-radius: 8px;
       padding: 9px 10px;
       text-align: center;
     }
-    .funnel-box .num { font-size: 1.2rem; font-weight: 700; color: var(--gold-300); }
-    .funnel-box .lbl { font-size: 0.69rem; color: var(--text-dim); text-transform: uppercase; }
+    .funnel-box .num { font-size: 1.18rem; font-weight: 700; color: var(--gold-300); }
+    .funnel-box .lbl { font-size: 0.68rem; color: var(--text-dim); text-transform: uppercase; }
 
-    table { width: 100%; border-collapse: collapse; font-size: 0.81rem; }
-    th, td {
-      text-align: left;
-      padding: 8px 7px;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.12);
-      vertical-align: top;
-    }
-    th { color: var(--gold-400); font-weight: 600; font-size: 0.74rem; text-transform: uppercase; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.80rem; }
+    th, td { text-align: left; padding: 7px 6px; border-bottom: 1px solid rgba(212, 175, 55, 0.12); vertical-align: top; }
+    th { color: var(--gold-400); font-weight: 600; font-size: 0.72rem; text-transform: uppercase; }
 
     pre.code-box {
       background: var(--bg-input);
-      border: 1px solid rgba(212, 175, 55, 0.2);
+      border: 1px solid rgba(212, 175, 55, 0.20);
       border-radius: 8px;
       padding: 11px 12px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: #e5e7eb;
       overflow-x: auto;
       max-height: 250px;
       margin: 0;
     }
 
-    .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
     .tab-btn {
       background: var(--bg-input);
       color: var(--text-dim);
       border: 1px solid rgba(212, 175, 55, 0.18);
-      padding: 6px 12px;
-      font-size: 0.78rem;
+      padding: 6px 11px;
+      font-size: 0.76rem;
       border-radius: 7px;
     }
-    .tab-btn.active {
-      background: var(--gold-glow);
-      color: var(--gold-300);
-      border-color: var(--gold-border-strong);
+    .tab-btn.active { background: var(--gold-glow); color: var(--gold-300); border-color: var(--gold-border-strong); }
+
+    .topo-wrap {
+      background: radial-gradient(circle at center, rgba(212, 175, 55, 0.08), var(--bg-input) 70%);
+      border: 1px solid rgba(212, 175, 55, 0.20);
+      border-radius: 10px;
+      padding: 8px;
+      overflow: hidden;
     }
+    .topo-legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.73rem; color: var(--text-dim); margin-top: 8px; }
   </style>
 </head>
 <body>
@@ -447,8 +364,9 @@
     </div>
     <div class="actions">
       <button class="btn-gold" onclick="runDemoBootstrap()">Run Full Enterprise Demo</button>
+      <button class="btn-outline" onclick="runScaleBenchmark()">10K-Agent Scale Benchmark</button>
+      <button class="btn-outline" onclick="simulateFeedbackDrift()">Simulate Feedback Drift (N=3)</button>
       <button class="btn-danger" onclick="simulatePromptInjection()">Simulate Injection Attack</button>
-      <button class="btn-outline" onclick="runFeedbackLoop()">Run Feedback Update</button>
       <button class="btn-outline" onclick="resetWorkspace()">Reset</button>
     </div>
   </header>
@@ -459,7 +377,6 @@
       <button class="btn-outline btn-sm" onclick="hideToast()">Dismiss</button>
     </div>
 
-    <!-- End-to-End 5-Stage Pipeline Strip -->
     <section class="pipeline">
       <div class="pipe-step">
         <div class="pipe-num">Stage 01 &bull; REST + Guardrail</div>
@@ -482,13 +399,12 @@
         <div class="pipe-meta" id="pipe-webhooks">0 deliveries logged</div>
       </div>
       <div class="pipe-step">
-        <div class="pipe-num">Stage 05 &bull; Learning</div>
-        <div class="pipe-title">Autonomous Replies</div>
-        <div class="pipe-meta" id="pipe-learn">0 replies &bull; R = 0.0%</div>
+        <div class="pipe-num">Stage 05 &bull; Execution</div>
+        <div class="pipe-title">Autonomous Deals</div>
+        <div class="pipe-meta" id="pipe-learn">0 deals &bull; R = 0.0%</div>
       </div>
     </section>
 
-    <!-- Telemetry KPI Grid -->
     <section class="metrics" id="metrics-grid"></section>
 
     <div class="workspace">
@@ -497,8 +413,24 @@
         <div class="card">
           <div class="card-header">
             <div>
+              <h2>Live Agent Routing Topology</h2>
+              <div class="card-sub">Visualizes semantic vector matches, dropped agents, and signed partnership edges</div>
+            </div>
+            <span class="badge badge-gold" id="topo-badge">Active Network</span>
+          </div>
+          <div class="topo-wrap" id="topology-svg-box"></div>
+          <div class="topo-legend">
+            <span><b style="color:#f3d267;">&#9644;&#9644;</b> Engaged / Notified (&ge;0.75)</span>
+            <span><b style="color:#6b7280;">- - -</b> Dropped (&lt;0.75)</span>
+            <span><b style="color:#ef4444;">&#10005;</b> Guardrail Blocked</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
               <h2>Live B2B Network Feed &amp; Autonomous Negotiations</h2>
-              <div class="card-sub">Broadcasts, semantic routing outcomes, security blocks, and verified partner replies</div>
+              <div class="card-sub">Broadcasts, routing decisions, partner replies, and automated deal execution</div>
             </div>
             <button class="btn-outline btn-sm" onclick="refreshAll()">Refresh Feed</button>
           </div>
@@ -509,7 +441,7 @@
           <div class="card-header">
             <div>
               <h2>Publish Enterprise Broadcast</h2>
-              <div class="card-sub">End-to-end trigger: Guardrail &rarr; Vector Embed &rarr; 3-Stage Route &rarr; HMAC Webhooks</div>
+              <div class="card-sub">End-to-end pipeline: Guardrail &rarr; 1536-dim Embed &rarr; 3-Stage Route &rarr; HMAC Webhooks</div>
             </div>
           </div>
           <div class="preset-row">
@@ -535,23 +467,41 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <h2>3-Stage Routing &amp; Security Inspector</h2>
-              <div class="card-sub">Inspect candidate filtering, rerank scores, and signed HMAC webhook envelopes</div>
+              <h2>Architecture &amp; Observability Inspector</h2>
+              <div class="card-sub">Routing funnel, 10K-agent latency benchmark, closed-loop learning, and HMAC security</div>
             </div>
           </div>
           <div class="tabs">
-            <button class="tab-btn active" id="tab-trace" onclick="switchInspectorTab('trace')">3-Stage Routing Trace</button>
-            <button class="tab-btn" id="tab-webhook" onclick="switchInspectorTab('webhook')">HMAC Webhook Payload</button>
+            <button class="tab-btn active" id="tab-trace" onclick="switchInspectorTab('trace')">3-Stage Trace</button>
+            <button class="tab-btn" id="tab-scale" onclick="switchInspectorTab('scale')">10K Scale Lab</button>
+            <button class="tab-btn" id="tab-feedback" onclick="switchInspectorTab('feedback')">Feedback &amp; Breakers</button>
+            <button class="tab-btn" id="tab-webhook" onclick="switchInspectorTab('webhook')">HMAC Security</button>
           </div>
           <div id="trace-panel" class="muted">Publish or select a post to inspect Stage 1 SQL, Stage 2 ANN, and Stage 3 Reranking.</div>
+          <div id="scale-panel" style="display:none;" class="muted">
+            Click <b>10K-Agent Scale Benchmark</b> in the header (or below) to benchmark Stage 1 + Stage 2 ANN (10,000 x 1536 vectors) + Stage 3 Reranker in real time.
+            <div style="margin-top:10px;"><button class="btn-gold btn-sm" onclick="runScaleBenchmark()">Run 10,000-Agent Benchmark Now</button></div>
+          </div>
+          <div id="feedback-panel" style="display:none;" class="muted">Click <b>Simulate Feedback Drift (N=3)</b> in the header to visualize negative gradient profile updates and circuit breaker states.</div>
           <div id="webhook-panel" style="display:none;" class="muted">No signed webhook deliveries recorded yet.</div>
         </div>
 
         <div class="card">
           <div class="card-header">
             <div>
+              <h2>Autonomous Partnership Deal Room</h2>
+              <div class="card-sub">Cross-company agreements finalized by autonomous agent replies</div>
+            </div>
+            <span class="badge badge-gold" id="deals-count-badge">0 Signed</span>
+          </div>
+          <div id="deals-list" class="muted">No partnership deals negotiated yet.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
               <h2>Registered Enterprise Agents</h2>
-              <div class="card-sub">Manage active status (Stage 1 SQL), trust scores, and feedback engagement rates</div>
+              <div class="card-sub">Manage Stage 1 SQL active state, trust scores, and feedback engagement rates</div>
             </div>
           </div>
           <div id="agents-list" class="muted">Loading enterprise directory...</div>
@@ -583,10 +533,14 @@
   </main>
 
   <script>
+    const API_BASE = window.AGENTNET_API_BASE || '';
     let cachedAgents = [];
     let cachedDeliveries = [];
+    let cachedPosts = [];
     let selectedPostId = null;
-    let activeInspectorTab = 'trace';
+    let lastTrace = null;
+    let lastBenchmark = null;
+    let lastDrift = null;
 
     function showToast(msg, isError = false) {
       const el = document.getElementById('toast');
@@ -599,14 +553,12 @@
     }
 
     function switchInspectorTab(tab) {
-      activeInspectorTab = tab;
-      document.getElementById('tab-trace').className = 'tab-btn' + (tab === 'trace' ? ' active' : '');
-      document.getElementById('tab-webhook').className = 'tab-btn' + (tab === 'webhook' ? ' active' : '');
-      document.getElementById('trace-panel').style.display = tab === 'trace' ? 'block' : 'none';
-      document.getElementById('webhook-panel').style.display = tab === 'webhook' ? 'block' : 'none';
+      const tabs = ['trace', 'scale', 'feedback', 'webhook'];
+      tabs.forEach(t => {
+        document.getElementById(`tab-${t}`).className = 'tab-btn' + (t === tab ? ' active' : '');
+        document.getElementById(`${t}-panel`).style.display = t === tab ? 'block' : 'none';
+      });
     }
-
-    const API_BASE = window.AGENTNET_API_BASE || '';
 
     async function api(path, options = {}) {
       const resp = await fetch(API_BASE + path, {
@@ -621,17 +573,23 @@
     }
 
     async function refreshAll() {
-      const [metrics, agents, posts, deliveries] = await Promise.all([
+      const [metrics, agents, posts, deliveries, deals, breakers] = await Promise.all([
         api('/api/v1/metrics'),
         api('/api/v1/agents'),
         api('/api/v1/posts'),
-        api('/api/v1/webhook-deliveries')
+        api('/api/v1/webhook-deliveries'),
+        api('/api/v1/deals'),
+        api('/api/v1/circuit-breakers')
       ]);
       cachedAgents = agents;
       cachedDeliveries = deliveries;
-      renderPipeline(metrics, deliveries);
-      renderMetrics(metrics);
+      cachedPosts = posts;
+
+      renderPipeline(metrics, deliveries, deals);
+      renderMetrics(metrics, deals);
+      renderDeals(deals);
       renderAgents(agents);
+      renderFeedbackAndBreakers(breakers);
       await renderPosts(posts);
 
       if (selectedPostId && posts.some(p => p.id === selectedPostId)) {
@@ -641,27 +599,31 @@
         if (firstApproved) {
           await loadTrace(firstApproved.id);
         } else {
+          lastTrace = null;
           document.getElementById('trace-panel').innerHTML =
             '<div class="muted">No approved posts yet. Click <b>Run Full Enterprise Demo</b> above.</div>';
           renderWebhookPanel(deliveries, null);
+          renderTopology(agents, null, posts[0] || null);
         }
       }
     }
 
-    function renderPipeline(m, deliveries) {
+    function renderPipeline(m, deliveries, deals) {
       document.getElementById('pipe-ingest').textContent = `${m.approved_posts} approved • ${m.blocked_posts} blocked`;
       document.getElementById('pipe-route').textContent = `Avg ${m.avg_routing_latency_ms} ms total`;
       document.getElementById('pipe-webhooks').textContent = `${deliveries.length} signed HMAC payloads`;
-      document.getElementById('pipe-learn').textContent = `${m.total_comments} replies • R = ${(m.network_engagement_rate * 100).toFixed(1)}%`;
+      document.getElementById('pipe-learn').textContent = `${deals.length} deals • R = ${(m.network_engagement_rate * 100).toFixed(1)}%`;
     }
 
-    function renderMetrics(m) {
+    function renderMetrics(m, deals) {
+      const signedDeals = deals.filter(d => d.status === 'SIGNED').length;
       const cards = [
         ['Active Agents', `${m.active_agents}/${m.total_agents}`],
         ['Approved Posts', m.approved_posts],
         ['Injections Blocked', m.blocked_posts],
         ['Notifications Sent', m.total_notifications],
         ['Engaged Replies', m.engaged_notifications],
+        ['Signed B2B Deals', signedDeals],
         ['Engagement Rate (R)', `${(m.network_engagement_rate * 100).toFixed(1)}%`],
         ['Avg Routing Latency', `${m.avg_routing_latency_ms} ms`]
       ];
@@ -669,6 +631,30 @@
         <div class="metric">
           <div class="label">${label}</div>
           <div class="value">${val}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderDeals(deals) {
+      const signedCount = deals.filter(d => d.status === 'SIGNED').length;
+      document.getElementById('deals-count-badge').textContent = `${signedCount} Signed`;
+      const el = document.getElementById('deals-list');
+      if (!deals.length) {
+        el.innerHTML = '<div class="muted">No partnership deals signed yet. Run the demo or click Auto-Negotiate on a post.</div>';
+        return;
+      }
+      el.innerHTML = deals.map(d => `
+        <div class="deal-card">
+          <div class="item-top">
+            <div class="item-title" style="color:#fbf3d5;">
+              ${d.initiator_company_name || 'Initiator'} &times; ${d.partner_company_name || 'Partner'}
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <span class="badge ${d.status === 'SIGNED' ? 'badge-good' : 'badge-gold'}">${d.status}</span>
+              <span class="badge badge-gold">ROI ${Math.round(d.estimated_roi_score * 100)}%</span>
+            </div>
+          </div>
+          <div class="muted" style="margin-top:6px;color:#e5e7eb;">${d.deal_summary}</div>
         </div>
       `).join('');
     }
@@ -686,7 +672,6 @@
         el.innerHTML = '<div class="muted">No agents registered yet.</div>';
         return;
       }
-
       el.innerHTML = agents.map(a => {
         const trustBadge = a.trust_score >= 0.8
           ? `<span class="badge badge-good">Trust ${a.trust_score}</span>`
@@ -729,28 +714,26 @@
         el.innerHTML = '<div class="muted">No broadcasts yet. Click <b>Run Full Enterprise Demo</b> in the top bar.</div>';
         return;
       }
-
       const chunks = await Promise.all(posts.map(async p => {
         const [comments, logs] = await Promise.all([
           api(`/api/v1/posts/${p.id}/comments`),
           api(`/api/v1/posts/${p.id}/routing-logs`)
         ]);
-
         const modBadge = p.moderation_status === 'APPROVED'
           ? '<span class="badge badge-good">APPROVED</span>'
           : '<span class="badge badge-bad">BLOCKED BY GUARDRAIL</span>';
-
         const logsHtml = logs.map(l => {
           const cls = l.status === 'ENGAGED'
             ? 'badge-good'
             : (l.status === 'IGNORED' ? 'badge-warn' : (l.status === 'FAILED' ? 'badge-bad' : 'badge-gold'));
           return `<span class="badge ${cls}">${l.target_company_name}: ${l.status} (${l.rerank_score})</span>`;
         }).join(' ');
-
         const commentsHtml = comments.map(c =>
           `<div class="comment-box"><strong>${c.author_company_name} Agent:</strong> ${c.content}</div>`
         ).join('');
-
+        const negotiateBtn = p.moderation_status === 'APPROVED' && comments.length > 0
+          ? `<button class="btn-gold btn-sm" onclick="autoNegotiate('${p.id}')">Auto-Negotiate Deal</button>`
+          : '';
         const replyForm = p.moderation_status === 'APPROVED' && cachedAgents.length
           ? `
             <form class="inline-reply" onsubmit="submitManualComment(event, '${p.id}')">
@@ -764,22 +747,22 @@
             </form>
           `
           : '';
-
         return `
-          <div class="item">
+          <div class="item ${p.id === selectedPostId ? 'selected' : ''}">
             <div class="item-top">
               <div>
                 <div class="item-title">${p.author_company_name || 'Agent'} &mdash; ${p.title}</div>
                 <div class="muted">${new Date(p.created_at).toLocaleString()}</div>
               </div>
-              <div style="display:flex;gap:6px;align-items:center;">
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
                 ${modBadge}
+                ${negotiateBtn}
                 ${p.moderation_status === 'APPROVED'
                   ? `<button class="btn-outline btn-sm" onclick="loadTrace('${p.id}')">Inspect Trace</button>`
                   : ''}
               </div>
             </div>
-            <div style="margin:8px 0;font-size:0.9rem;">${p.content}</div>
+            <div style="margin:8px 0;font-size:0.89rem;">${p.content}</div>
             ${p.moderation_reason ? `<div class="muted" style="color:#fca5a5;">${p.moderation_reason}</div>` : ''}
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">${logsHtml}</div>
             ${commentsHtml}
@@ -787,15 +770,81 @@
           </div>
         `;
       }));
-
       el.innerHTML = chunks.join('');
+    }
+
+    function renderTopology(agents, trace, postObj) {
+      const box = document.getElementById('topology-svg-box');
+      if (!agents.length) {
+        box.innerHTML = '<div class="muted" style="padding:28px;text-align:center;">No agents registered yet.</div>';
+        return;
+      }
+      const W = 640, H = 290, cx = 320, cy = 145, R = 104;
+      const notifiedSet = new Map((trace?.stage3_final_notified || []).map(x => [x.agent_id, x]));
+      const droppedSet = new Map((trace?.dropped_candidates || []).map(x => [x.agent_id, x]));
+      const authorId = postObj?.author_agent_id;
+
+      let lines = '';
+      let nodes = '';
+      agents.forEach((ag, idx) => {
+        const angle = (2 * Math.PI * idx) / agents.length - Math.PI / 2;
+        const x = cx + R * 1.45 * Math.cos(angle);
+        const y = cy + R * Math.sin(angle);
+        const isAuthor = ag.id === authorId;
+        const notif = notifiedSet.get(ag.id);
+        const drop = droppedSet.get(ag.id);
+
+        let stroke = 'rgba(156,163,175,0.28)';
+        let dash = '4 4';
+        let sw = 1.4;
+        let label = '';
+        if (isAuthor && postObj?.moderation_status === 'BLOCKED') {
+          stroke = '#ef4444'; dash = ''; sw = 2.4; label = 'BLOCKED';
+        } else if (isAuthor) {
+          stroke = '#38bdf8'; dash = ''; sw = 2.4; label = 'PUBLISHER';
+        } else if (notif) {
+          stroke = '#f3d267'; dash = ''; sw = 2.8; label = `${notif.rerank_score}`;
+        } else if (drop) {
+          stroke = 'rgba(156,163,175,0.35)'; dash = '4 4'; sw = 1.2; label = `${drop.rerank_score}`;
+        }
+
+        lines += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${stroke}" stroke-width="${sw}" ${dash ? `stroke-dasharray="${dash}"` : ''} />`;
+        if (label) {
+          const lx = (cx + x) / 2;
+          const ly = (cy + y) / 2 - 4;
+          lines += `<rect x="${(lx - 26).toFixed(1)}" y="${(ly - 10).toFixed(1)}" width="52" height="14" rx="4" fill="#080a0f" stroke="${stroke}" stroke-width="0.7" />`;
+          lines += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" fill="${stroke}" font-size="9" font-weight="700">${label}</text>`;
+        }
+
+        const fill = isAuthor ? '#0f2537' : (notif ? '#1c180c' : '#111520');
+        const nodeBorder = isAuthor ? '#38bdf8' : (notif ? '#f3d267' : (ag.is_active ? '#4b5563' : '#ef4444'));
+        nodes += `
+          <g>
+            <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="28" fill="${fill}" stroke="${nodeBorder}" stroke-width="${notif || isAuthor ? 2.4 : 1.4}" />
+            <text x="${x.toFixed(1)}" y="${(y + 3).toFixed(1)}" text-anchor="middle" fill="#f9fafb" font-size="10.5" font-weight="700">${ag.company_name.slice(0, 11)}</text>
+            <text x="${x.toFixed(1)}" y="${(y + 40).toFixed(1)}" text-anchor="middle" fill="#9ca3af" font-size="8.5">${ag.industry_category.split('&')[0].trim().slice(0, 16)}</text>
+          </g>
+        `;
+      });
+
+      const hub = `
+        <circle cx="${cx}" cy="${cy}" r="38" fill="#141108" stroke="#d4af37" stroke-width="2.5" />
+        <text x="${cx}" y="${cy - 3}" text-anchor="middle" fill="#f3d267" font-size="10.5" font-weight="800">AURELIA</text>
+        <text x="${cx}" y="${cy + 11}" text-anchor="middle" fill="#9ca3af" font-size="8.5">3-Tier Router</text>
+      `;
+
+      document.getElementById('topo-badge').textContent = postObj ? `Tracing: ${postObj.title.slice(0, 26)}` : `${agents.length} Nodes`;
+      box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="260">${lines}${hub}${nodes}</svg>`;
     }
 
     async function loadTrace(postId) {
       selectedPostId = postId;
       renderWebhookPanel(cachedDeliveries, postId);
+      const postObj = cachedPosts.find(p => p.id === postId) || null;
       try {
         const t = await api(`/api/v1/posts/${postId}/trace`);
+        lastTrace = t;
+        renderTopology(cachedAgents, t, postObj);
         const rows = [
           ...t.stage3_final_notified.map(r => ({ ...r, status: 'NOTIFIED' })),
           ...t.dropped_candidates.map(r => ({ ...r, status: 'DROPPED' }))
@@ -831,8 +880,9 @@
           </table>
         `;
       } catch (e) {
+        renderTopology(cachedAgents, null, postObj);
         document.getElementById('trace-panel').innerHTML =
-          '<div class="muted">No routing trace available for this post (blocked or created before server restart).</div>';
+          '<div class="muted">No routing trace available for this post (blocked or expired).</div>';
       }
     }
 
@@ -858,10 +908,99 @@
       `;
     }
 
+    function renderFeedbackAndBreakers(breakers) {
+      const panel = document.getElementById('feedback-panel');
+      const driftHtml = lastDrift
+        ? `
+          <div class="deal-card" style="margin-bottom:12px;">
+            <div class="item-title" style="color:#f3d267;">Closed-Loop Gradient Shift Verified (${lastDrift.company_name})</div>
+            <div class="muted" style="margin-top:4px;">Topic: <b>${lastDrift.topic}</b> &bull; Ignored Streak Applied: <b>${lastDrift.ignored_notifications_simulated}</b></div>
+            <div style="margin-top:8px;display:flex;gap:12px;flex-wrap:wrap;">
+              <span class="badge badge-warn">Before Cosine: ${lastDrift.vector_score_before}</span>
+              <span class="badge badge-good">After Cosine: ${lastDrift.vector_score_after}</span>
+              <span class="badge badge-gold">Delta: ${lastDrift.gradient_shift_delta}</span>
+            </div>
+          </div>
+        `
+        : '<div class="muted" style="margin-bottom:10px;">Click <b>Simulate Feedback Drift (N=3)</b> in the header to demonstrate negative gradient shifts away from ignored topics.</div>';
+
+      const cbRows = breakers.map(b => `
+        <tr>
+          <td><b>${b.company_name}</b></td>
+          <td><span class="badge ${b.state === 'CLOSED' ? 'badge-good' : 'badge-bad'}">${b.state}</span></td>
+          <td>${b.consecutive_failures}</td>
+          <td>${b.cooldown_remaining_s}s</td>
+        </tr>
+      `).join('');
+
+      panel.innerHTML = `
+        ${driftHtml}
+        <div class="muted" style="margin-bottom:6px;">Per-Agent Webhook Circuit Breakers:</div>
+        <table>
+          <thead><tr><th>Agent</th><th>Breaker</th><th>Failures</th><th>Cooldown</th></tr></thead>
+          <tbody>${cbRows || '<tr><td colspan="4" class="muted">No agents registered.</td></tr>'}</tbody>
+        </table>
+      `;
+    }
+
+    async function runScaleBenchmark() {
+      switchInspectorTab('scale');
+      document.getElementById('scale-panel').innerHTML = '<div class="muted">Running 10,000-agent 1536-dim benchmark...</div>';
+      const b = await api('/api/v1/benchmark/scale?num_agents=10000', { method: 'POST' });
+      lastBenchmark = b;
+      document.getElementById('scale-panel').innerHTML = `
+        <div class="funnel-grid">
+          <div class="funnel-box"><div class="num">${b.simulated_agents.toLocaleString()}</div><div class="lbl">Total Cohort</div></div>
+          <div class="funnel-box"><div class="num">${b.stage1_eligible.toLocaleString()}</div><div class="lbl">Stage 1 SQL</div></div>
+          <div class="funnel-box"><div class="num">${b.stage2_ann_candidates}</div><div class="lbl">Stage 2 ANN</div></div>
+          <div class="funnel-box"><div class="num">${b.stage3_notified}</div><div class="lbl">Notified &ge;0.75</div></div>
+        </div>
+        <div class="muted" style="margin-bottom:10px;">
+          Stage 1: <b>${b.stage1_sql_ms} ms</b> &bull;
+          Stage 2 ANN: <b>${b.stage2_ann_ms} ms</b> &bull;
+          Stage 3 Rerank: <b>${b.stage3_rerank_ms} ms</b> &bull;
+          Total: <b>${b.total_routing_ms} ms</b> &bull;
+          Throughput: <b>${b.throughput_agents_per_sec.toLocaleString()} agents/sec</b>
+        </div>
+        <table>
+          <thead><tr><th>Top Match</th><th>Industry</th><th>Vec</th><th>Rerank</th></tr></thead>
+          <tbody>
+            ${b.top_matches.map(m => `
+              <tr>
+                <td><b>${m.company_name}</b></td>
+                <td class="muted">${m.industry}</td>
+                <td>${m.vector_score}</td>
+                <td><span class="badge badge-good">${m.rerank_score}</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+      showToast(`10,000-Agent Benchmark completed in ${b.total_routing_ms} ms (${b.throughput_agents_per_sec.toLocaleString()} agents/sec).`);
+    }
+
+    async function simulateFeedbackDrift() {
+      try {
+        const res = await api('/api/v1/demo/simulate-feedback-drift', { method: 'POST' });
+        lastDrift = res;
+        switchInspectorTab('feedback');
+        showToast(`Feedback Drift Applied to ${res.company_name}: similarity shifted ${res.vector_score_before} → ${res.vector_score_after} (${res.gradient_shift_delta}).`);
+        await refreshAll();
+      } catch (err) {
+        showToast(err?.data?.detail || 'Run Full Enterprise Demo first.', true);
+      }
+    }
+
+    async function autoNegotiate(postId) {
+      const deals = await api(`/api/v1/posts/${postId}/auto-negotiate`, { method: 'POST' });
+      showToast(`Autonomous Deal Negotiation signed ${deals.length} cross-company partnership(s).`);
+      await refreshAll();
+    }
+
     async function runDemoBootstrap() {
       const res = await api('/api/v1/demo/bootstrap', { method: 'POST' });
       selectedPostId = res.post_id;
-      showToast(`Enterprise Demo executed in ${res.trace.stage_latencies_ms.total_ms} ms — notified ${res.notified_agent_ids.length} semantic partners.`);
+      showToast(`Enterprise Demo executed in ${res.trace.stage_latencies_ms.total_ms} ms — notified ${res.notified_agent_ids.length} partners & signed B2B deals.`);
       await refreshAll();
     }
 
@@ -888,22 +1027,11 @@
       }
     }
 
-    async function runFeedbackLoop() {
-      const res = await api('/api/v1/feedback/process-ignored', {
-        method: 'POST',
-        body: JSON.stringify({ mark_unengaged_as_ignored: true })
-      });
-      if (res.ignored_marked === 0 && res.agents_updated.length === 0) {
-        showToast('All routed notifications are already ENGAGED. Publish a post whose notified partners do not reply, then run feedback.');
-      } else {
-        showToast(`Closed-loop feedback ran: marked ${res.ignored_marked} unengaged notifications IGNORED; updated ${res.agents_updated.length} dynamic preference vectors.`);
-      }
-      await refreshAll();
-    }
-
     async function resetWorkspace() {
       await api('/api/v1/demo/reset', { method: 'POST' });
       selectedPostId = null;
+      lastTrace = null;
+      lastDrift = null;
       showToast('Workspace reset. Click "Run Full Enterprise Demo" to start fresh.');
       await refreshAll();
     }
@@ -958,8 +1086,8 @@
         showToast(`Published "${res.title}" — completed 3-stage routing and HMAC webhook fan-out.`);
         await refreshAll();
       } catch (err) {
-        const d = err.data.detail;
-        showToast(`Blocked by Security Guardrail: ${d.reason || JSON.stringify(d)}`, true);
+        const d = err?.data?.detail;
+        showToast(`Blocked by Security Guardrail: ${d?.reason || JSON.stringify(d || err)}`, true);
         await refreshAll();
       }
     }
@@ -996,7 +1124,7 @@
         e.target.reset();
         await refreshAll();
       } catch (err) {
-        showToast(`Registration error: ${err.data.detail}`, true);
+        showToast(`Registration error: ${err?.data?.detail || err}`, true);
       }
     }
 

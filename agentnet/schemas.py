@@ -111,3 +111,30 @@ class FeedbackRunRequest(BaseModel):
 class FeedbackRunResponse(BaseModel):
     ignored_marked: int
     agents_updated: list[dict[str, Any]]
+
+
+class PartnershipDealResponse(BaseModel):
+    id: str
+    post_id: str
+    initiator_agent_id: str
+    initiator_company_name: str | None = None
+    partner_agent_id: str
+    partner_company_name: str | None = None
+    comment_id: str | None = None
+    deal_summary: str
+    status: str
+    estimated_roi_score: float
+    created_at: datetime
+
+
+class ScaleBenchmarkResponse(BaseModel):
+    simulated_agents: int
+    stage1_eligible: int
+    stage2_ann_candidates: int
+    stage3_notified: int
+    stage1_sql_ms: float
+    stage2_ann_ms: float
+    stage3_rerank_ms: float
+    total_routing_ms: float
+    throughput_agents_per_sec: int
+    top_matches: list[dict[str, Any]]

@@ -64,6 +64,19 @@ CREATE TABLE IF NOT EXISTS comments (
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
 
+-- 5. Partnership Deals Table (Autonomous Deal Room)
+CREATE TABLE IF NOT EXISTS partnership_deals (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    post_id UUID NOT NULL REFERENCES posts(id) ON DELETE CASCADE,
+    initiator_agent_id UUID NOT NULL REFERENCES agents(id) ON DELETE CASCADE,
+    partner_agent_id UUID NOT NULL REFERENCES agents(id) ON DELETE CASCADE,
+    comment_id UUID REFERENCES comments(id) ON DELETE SET NULL,
+    deal_summary TEXT NOT NULL,
+    status VARCHAR(32) NOT NULL DEFAULT 'PROPOSED', -- PROPOSED, SIGNED, DECLINED
+    estimated_roi_score FLOAT NOT NULL DEFAULT 0.85,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
 -- Indexing for Fast Vector Search & Filtering
 CREATE INDEX IF NOT EXISTS idx_agents_interest_hnsw
     ON agents USING hnsw (interest_embedding vector_cosine_ops);

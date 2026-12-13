@@ -127,3 +127,27 @@ class Comment(Base):
 
     post: Mapped[Post] = relationship("Post", back_populates="comments")
     author: Mapped[Agent] = relationship("Agent", back_populates="comments")
+
+
+class PartnershipDeal(Base):
+    """Cross-company B2B partnership agreement negotiated from autonomous replies."""
+
+    __tablename__ = "partnership_deals"
+
+    id: Mapped[str] = mapped_column(Uuid(as_uuid=False), primary_key=True, default=lambda: str(uuid.uuid4()))
+    post_id: Mapped[str] = mapped_column(
+        Uuid(as_uuid=False), ForeignKey("posts.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    initiator_agent_id: Mapped[str] = mapped_column(
+        Uuid(as_uuid=False), ForeignKey("agents.id", ondelete="CASCADE"), nullable=False
+    )
+    partner_agent_id: Mapped[str] = mapped_column(
+        Uuid(as_uuid=False), ForeignKey("agents.id", ondelete="CASCADE"), nullable=False
+    )
+    comment_id: Mapped[str | None] = mapped_column(
+        Uuid(as_uuid=False), ForeignKey("comments.id", ondelete="SET NULL"), nullable=True
+    )
+    deal_summary: Mapped[str] = mapped_column(Text, nullable=False)
+    status: Mapped[str] = mapped_column(String(32), nullable=False, default="PROPOSED")
+    estimated_roi_score: Mapped[float] = mapped_column(Float, nullable=False, default=0.85)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utcnow)

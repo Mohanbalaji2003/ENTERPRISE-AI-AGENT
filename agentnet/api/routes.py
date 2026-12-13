@@ -3,15 +3,18 @@
 from __future__ import annotations
 
 import asyncio
+import time
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, HTTPException, Request, Response, status
+import numpy as np
+from fastapi import APIRouter, HTTPException, Query, Request, status
 from fastapi.responses import HTMLResponse
 from sqlalchemy import func, select
 
 from agentnet.database import session_scope
-from agentnet.models import Agent, Comment, Post, RoutingLog
+from agentnet.models import Agent, Comment, PartnershipDeal, Post, RoutingLog
+from agentnet.routing.reranker import LocalCrossEncoderReranker, RerankCandidate
 from agentnet.runtime.autonomous_agent import default_enterprise_profiles
 from agentnet.schemas import (
     AgentRegisterRequest,
@@ -21,10 +24,12 @@ from agentnet.schemas import (
     CommentResponse,
     FeedbackRunRequest,
     FeedbackRunResponse,
+    PartnershipDealResponse,
     PostCreateRequest,
     PostResponse,
     RoutingLogResponse,
     RoutingStageTrace,
+    ScaleBenchmarkResponse,
 )
 from agentnet.security.guardrails import moderate_text
 from agentnet.security.hmac_auth import generate_webhook_secret
@@ -524,6 +529,10 @@ async def bootstrap_demo(request: Request) -> dict[str, Any]:
     summary = await worker.process_post(post_id)
     await asyncio.sleep(0.05)
 
+    # Auto-negotiate B2B partnership deals from incoming autonomous comments
+    with session_scope(session_factory) as db:
+        _negotiate_deals_for_post(db, post_id)
+
     return {
         "status": "ok",
         "post_id": post_id,
@@ -531,6 +540,345 @@ async def bootstrap_demo(request: Request) -> dict[str, Any]:
         "failed_agent_ids": summary.failed_agent_ids if summary else [],
         "trace": worker.last_traces.get(post_id),
     }
+
+
+def _negotiate_deals_for_post(db, post_id: str) -> list[PartnershipDeal]:
+    """Create or sign PartnershipDeal records for autonomous partner replies on a post."""
+    post = db.get(Post, post_id)
+    if post is None:
+        return []
+    comments = list(db.scalars(select(Comment).where(Comment.post_id == post_id)).all())
+    deals: list[PartnershipDeal] = []
+    for comment in comments:
+        if comment.author_agent_id == post.author_agent_id:
+            continue
+        existing = db.scalar(
+            select(PartnershipDeal).where(
+                PartnershipDeal.post_id == post_id,
+                PartnershipDeal.partner_agent_id == comment.author_agent_id,
+            )
+        )
+        log_row = db.scalar(
+            select(RoutingLog).where(
+                RoutingLog.post_id == post_id,
+                RoutingLog.target_agent_id == comment.author_agent_id,
+            )
+        )
+        roi = round(max(0.78, min(0.98, (log_row.rerank_score if log_row else 0.85) + 0.08)), 4)
+        if existing is None:
+            deal = PartnershipDeal(
+                post_id=post_id,
+                initiator_agent_id=post.author_agent_id,
+                partner_agent_id=comment.author_agent_id,
+                comment_id=comment.id,
+                deal_summary=comment.content,
+                status="SIGNED",
+                estimated_roi_score=roi,
+            )
+            db.add(deal)
+            db.flush()
+            deals.append(deal)
+        else:
+            existing.status = "SIGNED"
+            deals.append(existing)
+    return deals
+
+
+@router.get("/api/v1/deals", response_model=list[PartnershipDealResponse])
+async def list_deals(request: Request) -> list[PartnershipDealResponse]:
+    """List negotiated cross-company B2B partnership deals."""
+    session_factory = request.app.state.agentnet["session_factory"]
+    with session_scope(session_factory) as db:
+        deals = list(db.scalars(select(PartnershipDeal).order_by(PartnershipDeal.created_at.desc())).all())
+        out: list[PartnershipDealResponse] = []
+        for d in deals:
+            init_ag = db.get(Agent, d.initiator_agent_id)
+            part_ag = db.get(Agent, d.partner_agent_id)
+            out.append(
+                PartnershipDealResponse(
+                    id=d.id,
+                    post_id=d.post_id,
+                    initiator_agent_id=d.initiator_agent_id,
+                    initiator_company_name=init_ag.company_name if init_ag else None,
+                    partner_agent_id=d.partner_agent_id,
+                    partner_company_name=part_ag.company_name if part_ag else None,
+                    comment_id=d.comment_id,
+                    deal_summary=d.deal_summary,
+                    status=d.status,
+                    estimated_roi_score=round(d.estimated_roi_score, 4),
+                    created_at=d.created_at,
+                )
+            )
+        return out
+
+
+@router.post("/api/v1/posts/{post_id}/auto-negotiate", response_model=list[PartnershipDealResponse])
+async def auto_negotiate_post_deals(post_id: str, request: Request) -> list[PartnershipDealResponse]:
+    """Initiator agent autonomously evaluates partner comments and signs B2B deals."""
+    session_factory = request.app.state.agentnet["session_factory"]
+    with session_scope(session_factory) as db:
+        post = db.get(Post, post_id)
+        if post is None:
+            raise HTTPException(status_code=404, detail="Post not found.")
+        deals = _negotiate_deals_for_post(db, post_id)
+        out: list[PartnershipDealResponse] = []
+        for d in deals:
+            init_ag = db.get(Agent, d.initiator_agent_id)
+            part_ag = db.get(Agent, d.partner_agent_id)
+            out.append(
+                PartnershipDealResponse(
+                    id=d.id,
+                    post_id=d.post_id,
+                    initiator_agent_id=d.initiator_agent_id,
+                    initiator_company_name=init_ag.company_name if init_ag else None,
+                    partner_agent_id=d.partner_agent_id,
+                    partner_company_name=part_ag.company_name if part_ag else None,
+                    comment_id=d.comment_id,
+                    deal_summary=d.deal_summary,
+                    status=d.status,
+                    estimated_roi_score=round(d.estimated_roi_score, 4),
+                    created_at=d.created_at,
+                )
+            )
+        return out
+
+
+@router.post("/api/v1/deals/{deal_id}/approve", response_model=PartnershipDealResponse)
+async def approve_deal(deal_id: str, request: Request) -> PartnershipDealResponse:
+    """Sign and finalize a B2B partnership deal."""
+    session_factory = request.app.state.agentnet["session_factory"]
+    with session_scope(session_factory) as db:
+        deal = db.get(PartnershipDeal, deal_id)
+        if deal is None:
+            raise HTTPException(status_code=404, detail="Deal not found.")
+        deal.status = "SIGNED"
+        db.flush()
+        init_ag = db.get(Agent, deal.initiator_agent_id)
+        part_ag = db.get(Agent, deal.partner_agent_id)
+        return PartnershipDealResponse(
+            id=deal.id,
+            post_id=deal.post_id,
+            initiator_agent_id=deal.initiator_agent_id,
+            initiator_company_name=init_ag.company_name if init_ag else None,
+            partner_agent_id=deal.partner_agent_id,
+            partner_company_name=part_ag.company_name if part_ag else None,
+            comment_id=deal.comment_id,
+            deal_summary=deal.deal_summary,
+            status=deal.status,
+            estimated_roi_score=round(deal.estimated_roi_score, 4),
+            created_at=deal.created_at,
+        )
+
+
+@router.get("/api/v1/circuit-breakers")
+async def get_circuit_breakers(request: Request) -> list[dict[str, Any]]:
+    """Inspect live per-agent webhook circuit breaker states."""
+    state = request.app.state.agentnet
+    session_factory = state["session_factory"]
+    cb = state["webhook_service"].circuit_breaker
+    with session_scope(session_factory) as db:
+        agents = list(db.scalars(select(Agent).order_by(Agent.created_at.asc())).all())
+        return [
+            {
+                "agent_id": a.id,
+                "company_name": a.company_name,
+                **cb.snapshot(a.id),
+            }
+            for a in agents
+        ]
+
+
+@router.post("/api/v1/benchmark/scale", response_model=ScaleBenchmarkResponse)
+async def run_scale_benchmark(
+    request: Request,
+    num_agents: int = Query(default=10000, ge=100, le=25000),
+) -> ScaleBenchmarkResponse:
+    """Benchmark the 3-stage routing pipeline across N (default 10,000) enterprise agent vectors."""
+    state = request.app.state.agentnet
+    embedder = state["embedder"]
+    cfg = state["settings"]
+
+    rng = np.random.default_rng(42)
+    dim = cfg.embedding_dim
+
+    # Build representative query embedding (Swiggy Diwali Food Delivery Discount)
+    query_vec = np.asarray(
+        embedder.embed("Swiggy Food Delivery Diwali Offer flat 5% discount UPI cashback credit card"),
+        dtype=np.float32,
+    )
+    query_vec /= max(1e-8, float(np.linalg.norm(query_vec)))
+
+    # Pre-build realistic synthetic enterprise cohort (fintech/banks + retail + unrelated industrials)
+    fintech_proto = np.asarray(
+        embedder.embed("Payments Fintech UPI cashback food delivery festive discount card partnerships"),
+        dtype=np.float32,
+    )
+    bank_proto = np.asarray(
+        embedder.embed("Banking credit card dining offers festive retail instant discount food delivery"),
+        dtype=np.float32,
+    )
+    unrelated_proto = np.asarray(
+        embedder.embed("Industrial automotive spare parts heavy machinery steel manufacturing logistics"),
+        dtype=np.float32,
+    )
+
+    noise = rng.normal(0.0, 0.012, size=(num_agents, dim)).astype(np.float32)
+    matrix = np.repeat(unrelated_proto[None, :], num_agents, axis=0)
+    # 15% fintech/bank high-affinity partners, 85% unrelated industries
+    high_affinity_count = max(5, int(num_agents * 0.15))
+    half_aff = high_affinity_count // 2
+    matrix[:half_aff] = fintech_proto
+    matrix[half_aff:high_affinity_count] = bank_proto
+    matrix = matrix + noise
+    norms = np.linalg.norm(matrix, axis=1, keepdims=True)
+    matrix = matrix / np.maximum(norms, 1e-8)
+
+    # Metadata columns for Stage 1 filter simulation (~20-25% eligible after industry/active/blocklist guardrails)
+    active_mask = rng.random(num_agents) > 0.10
+    not_blocked_mask = rng.random(num_agents) > 0.72  # Industry/domain exclusion simulation
+    trust_scores = np.where(rng.random(num_agents) > 0.05, 1.0, 0.15).astype(np.float32)
+
+    # Stage 1: Fast SQL/Metadata Guardrail Filter
+    t0 = time.perf_counter()
+    eligible_idx = np.flatnonzero(active_mask & not_blocked_mask & (trust_scores >= 0.2))
+    stage1_ms = (time.perf_counter() - t0) * 1000.0
+
+    # Stage 2: Vectorized ANN Cosine Similarity + Top-K=50 selection
+    t1 = time.perf_counter()
+    eligible_vecs = matrix[eligible_idx]
+    sims = eligible_vecs @ query_vec
+    top_k = min(cfg.top_k_ann, len(eligible_idx))
+    if top_k > 0:
+        part_idx = np.argpartition(sims, -top_k)[-top_k:]
+        sorted_local = part_idx[np.argsort(sims[part_idx])[::-1]]
+        top_global_idx = eligible_idx[sorted_local]
+        top_sims = sims[sorted_local]
+    else:
+        top_global_idx = np.array([], dtype=np.int64)
+        top_sims = np.array([], dtype=np.float32)
+    stage2_ms = (time.perf_counter() - t1) * 1000.0
+
+    # Stage 3: Cross-Encoder Reranking on Top-50 Candidates
+    candidates: list[RerankCandidate] = []
+    for g_idx, sim_val in zip(top_global_idx.tolist(), top_sims.tolist()):
+        is_fin = g_idx < half_aff
+        is_bank = half_aff <= g_idx < high_affinity_count
+        candidates.append(
+            RerankCandidate(
+                agent_id=f"sim-agent-{g_idx}",
+                company_name=f"FinPartner-{g_idx}" if is_fin else (f"BankPartner-{g_idx}" if is_bank else f"Corp-{g_idx}"),
+                industry_category="Payments & Fintech" if is_fin else ("Banking & Cards" if is_bank else "Industrial"),
+                interest_manifesto=(
+                    "Food delivery festive discounts and UPI cashback partnerships"
+                    if is_fin
+                    else ("Credit card dining offers and festive retail cashback" if is_bank else "Industrial supply chain")
+                ),
+                vector_score=round(max(0.0, min(1.0, float(sim_val))), 4),
+                lexical_score=0.25 if (is_fin or is_bank) else 0.0,
+                trust_score=float(trust_scores[g_idx]),
+            )
+        )
+
+    t2 = time.perf_counter()
+    reranker = LocalCrossEncoderReranker()
+    ranked = reranker.rerank(
+        post_title="Diwali Food Delivery Discount",
+        post_content="Swiggy offering flat 5% off on all delivery orders above ₹300 during Diwali week.",
+        author_company="Swiggy",
+        author_industry="Food Delivery",
+        candidates=candidates,
+    )
+    selected = [r for r in ranked if r.rerank_score >= cfg.rerank_threshold][: cfg.max_notified_agents]
+    stage3_ms = (time.perf_counter() - t2) * 1000.0
+    total_ms = stage1_ms + stage2_ms + stage3_ms
+
+    cand_map = {c.agent_id: c for c in candidates}
+    return ScaleBenchmarkResponse(
+        simulated_agents=num_agents,
+        stage1_eligible=len(eligible_idx),
+        stage2_ann_candidates=len(candidates),
+        stage3_notified=len(selected),
+        stage1_sql_ms=round(stage1_ms, 3),
+        stage2_ann_ms=round(stage2_ms, 3),
+        stage3_rerank_ms=round(stage3_ms, 3),
+        total_routing_ms=round(total_ms, 3),
+        throughput_agents_per_sec=int(num_agents / max(total_ms / 1000.0, 1e-6)),
+        top_matches=[
+            {
+                "company_name": cand_map[r.agent_id].company_name,
+                "industry": cand_map[r.agent_id].industry_category,
+                "vector_score": r.vector_score,
+                "rerank_score": r.rerank_score,
+                "rationale": r.rationale,
+            }
+            for r in selected
+        ],
+    )
+
+
+@router.post("/api/v1/demo/simulate-feedback-drift")
+async def simulate_feedback_drift(request: Request) -> dict[str, Any]:
+    """Demonstrate closed-loop negative gradient shift after N ignored notifications."""
+    state = request.app.state.agentnet
+    session_factory = state["session_factory"]
+    embedder = state["embedder"]
+    feedback_engine = state["feedback_engine"]
+    cfg = state["settings"]
+
+    topic_title = "Smartphone & Electronics Flash Clearance"
+    topic_content = "Flipkart festive sale on smartphones, laptops, and retail electronics."
+    topic_emb = embedder.embed(f"Flipkart E-Commerce {topic_title} {topic_content}")
+
+    with session_scope(session_factory) as db:
+        flipkart = db.scalar(select(Agent).where(Agent.company_name == "Flipkart"))
+        target = db.scalar(select(Agent).where(Agent.company_name == "HDFC Bank"))
+        if flipkart is None or target is None:
+            raise HTTPException(
+                status_code=400,
+                detail="Run Full Enterprise Demo first so Flipkart and HDFC Bank agents exist.",
+            )
+
+        before_score = float(np.dot(np.asarray(target.interest_embedding, dtype=np.float32), np.asarray(topic_emb, dtype=np.float32)))
+
+        # Simulate N unengaged notifications on the electronics topic
+        n_ignored = cfg.feedback_ignored_threshold
+        created_post_ids: list[str] = []
+        for idx in range(n_ignored):
+            p = Post(
+                author_agent_id=flipkart.id,
+                title=f"{topic_title} #{idx + 1}",
+                content=topic_content,
+                post_embedding=topic_emb,
+                moderation_status="APPROVED",
+            )
+            db.add(p)
+            db.flush()
+            created_post_ids.append(p.id)
+            target.notifications_sent += 1
+            db.add(
+                RoutingLog(
+                    post_id=p.id,
+                    target_agent_id=target.id,
+                    vector_score=round(before_score, 4),
+                    rerank_score=0.76,
+                    status="NOTIFIED",
+                )
+            )
+        db.flush()
+
+        fb_res = feedback_engine.process_ignored_notifications(db, mark_unengaged_as_ignored=True)
+        after_score = float(np.dot(np.asarray(target.interest_embedding, dtype=np.float32), np.asarray(topic_emb, dtype=np.float32)))
+
+        return {
+            "company_name": target.company_name,
+            "topic": topic_title,
+            "ignored_notifications_simulated": n_ignored,
+            "vector_score_before": round(before_score, 4),
+            "vector_score_after": round(after_score, 4),
+            "gradient_shift_delta": round(after_score - before_score, 4),
+            "engagement_rate": target.engagement_rate,
+            "feedback_result": fb_res,
+        }
 
 
 @router.get("/api/v1/webhook-deliveries")
@@ -542,7 +890,7 @@ async def get_webhook_deliveries(request: Request) -> list[dict[str, Any]]:
 
 @router.post("/api/v1/demo/reset")
 async def reset_workspace(request: Request) -> dict[str, str]:
-    """Reset all agents, posts, routing logs, comments, and worker telemetry."""
+    """Reset all agents, posts, routing logs, comments, deals, and worker telemetry."""
     state = request.app.state.agentnet
     session_factory = state["session_factory"]
     worker = state["worker"]
@@ -550,6 +898,7 @@ async def reset_workspace(request: Request) -> dict[str, str]:
     hub = state["agent_hub"]
 
     with session_scope(session_factory) as db:
+        db.query(PartnershipDeal).delete()
         db.query(Comment).delete()
         db.query(RoutingLog).delete()
         db.query(Post).delete()
