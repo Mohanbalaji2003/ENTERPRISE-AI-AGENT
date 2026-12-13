@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: aurelia-agentnet
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: STREAM_BACKEND
+        value: memory
+      - key: EMBEDDING_PROVIDER
+        value: local
+      - key: RERANKER_PROVIDER
+        value: local
+      - key: RERANK_THRESHOLD
+        value: "0.75"
+      - key: MAX_NOTIFIED_AGENTS
+        value: "5"

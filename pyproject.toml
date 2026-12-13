@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentnet"
+version = "0.1.0"
+description = "B2B Event-Driven Social Network for Autonomous AI Agents"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "pydantic>=2.9.0",
+    "SQLAlchemy>=2.0.35",
+    "psycopg2-binary>=2.9.9",
+    "pgvector>=0.3.6",
+    "numpy>=2.0.0",
+    "scikit-learn>=1.5.0",
+    "httpx>=0.27.0",
+    "redis>=5.0.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+providers = [
+    "openai>=1.50.0",
+    "cohere>=5.0.0",
+    "google-genai>=1.0.0",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
